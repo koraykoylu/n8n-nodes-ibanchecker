@@ -1,5 +1,5 @@
 {
-	"node": "n8n-nodes-ibanchecker",
+	"node": "n8n-nodes-ibanchecker.ibanChecker",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Finance & Accounting"],

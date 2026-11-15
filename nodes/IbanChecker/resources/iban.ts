@@ -30,6 +30,21 @@ export const ibanDescription: INodeProperties[] = [
 				},
 			},
 			{
+				name: 'Get Format',
+				value: 'getFormat',
+				action: 'Get IBAN format of a country',
+				description: 'Get the IBAN format of a country: length, structure, BBAN fields and an example',
+				routing: {
+					request: {
+						method: 'GET',
+						url: '=/formats/{{ String($parameter.country).trim().toLowerCase() }}',
+					},
+					output: {
+						postReceive: [raiseApiError],
+					},
+				},
+			},
+			{
 				name: 'Validate',
 				value: 'validate',
 				action: 'Validate IBAN',
@@ -80,6 +95,18 @@ export const ibanDescription: INodeProperties[] = [
 				property: 'iban',
 			},
 		},
+	},
+	{
+		displayName: 'Country Code',
+		name: 'country',
+		type: 'string',
+		default: '',
+		required: true,
+		placeholder: 'e.g. DE',
+		displayOptions: {
+			show: { resource: ['iban'], operation: ['getFormat'] },
+		},
+		description: 'Two-letter ISO 3166-1 country code',
 	},
 	{
 		displayName: 'IBANs',

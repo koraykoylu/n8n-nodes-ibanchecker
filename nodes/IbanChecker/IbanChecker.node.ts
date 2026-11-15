@@ -1,6 +1,5 @@
 import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
 import { ibanDescription } from './resources/iban';
-import { ibanFormatDescription } from './resources/ibanFormat';
 import { bicDescription } from './resources/bic';
 
 export class IbanChecker implements INodeType {
@@ -43,15 +42,10 @@ export class IbanChecker implements INodeType {
 						name: 'IBAN',
 						value: 'iban',
 					},
-					{
-						name: 'IBAN Format',
-						value: 'ibanFormat',
-					},
 				],
 				default: 'iban',
 			},
 			...ibanDescription,
-			...ibanFormatDescription,
 			...bicDescription,
 		],
 	};

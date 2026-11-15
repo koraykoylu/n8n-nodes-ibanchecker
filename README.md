@@ -25,7 +25,7 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 | IBAN | Validate | Validates one IBAN and returns its country, bank, BIC, bank code, account number and SEPA flag when available | `POST /validate` |
 | IBAN | Validate Bulk | Validates up to 100 IBANs in one request | `POST /validate/bulk` |
 | IBAN | Extract From Text | Finds every IBAN in a block of text (up to 50,000 characters) and validates each one | `POST /extract` |
-| IBAN Format | Get | Returns a country's IBAN format: length, structure, BBAN fields and an example | `GET /formats/{country}` |
+| IBAN | Get Format | Returns a country's IBAN format: length, structure, BBAN fields and an example | `GET /formats/{country}` |
 | BIC | Look Up | Returns the bank behind an 8 or 11 character BIC/SWIFT code | `GET /swift/{bic}` |
 
 Validate Bulk and Extract From Text return one item per IBAN by default. Turn off **Split Results Into Items** to get a single item with `count`, `valid_count`, `invalid_count` and the `results` array instead.
@@ -51,7 +51,7 @@ What a key can call follows its plan:
 | Validate Bulk | no | up to 10 IBANs a call | up to 100 | up to 100 |
 | Look Up (BIC) | no | yes | yes | yes |
 | Extract From Text | no | up to 5,000 characters a call | trial with a verified account | up to 50,000 |
-| Get (IBAN Format) | yes | yes | yes | yes |
+| Get Format | yes | yes | yes | yes |
 
 A free key covers 100 requests a month. A free account on the same address, at [ibanchecker.cash/dashboard](https://ibanchecker.cash/dashboard), opens the trials. Validate Bulk counts one request per IBAN, and Extract From Text one per IBAN found (at least one per call). Plans for higher volumes are on [ibanchecker.cash/pricing](https://ibanchecker.cash/pricing).
 
