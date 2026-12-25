@@ -39,7 +39,7 @@ export class IbanCheckerApi implements ICredentialType {
 	};
 
 	// The API has no free endpoint that checks a key, so the test validates one sample IBAN
-	// and counts as one request against the key's monthly quota.
+	// and counts as one request against the monthly quota.
 	test: ICredentialTestRequest = {
 		request: {
 			baseURL: 'https://ibanchecker.cash/api/v1',

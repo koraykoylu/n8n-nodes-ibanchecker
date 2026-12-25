@@ -53,7 +53,7 @@ What a key can call follows its plan:
 | Extract From Text | no | up to 5,000 characters a call | trial with a verified account | up to 50,000 |
 | Get Format | yes | yes | yes | yes |
 
-A free key covers 100 requests a month. A free account on the same address, at [ibanchecker.cash/dashboard](https://ibanchecker.cash/dashboard), opens the trials. Validate Bulk counts one request per IBAN, and Extract From Text one per IBAN found (at least one per call). Plans for higher volumes are on [ibanchecker.cash/pricing](https://ibanchecker.cash/pricing).
+A free key covers 100 requests a month. A free account on the same address, at [ibanchecker.cash/dashboard](https://ibanchecker.cash/dashboard), opens the trials. Validate Bulk counts one request per IBAN, and Extract From Text one per IBAN found (at least one per call). The monthly quota is shared by all keys of the same email address. Plans for higher volumes are on [ibanchecker.cash/pricing](https://ibanchecker.cash/pricing).
 
 ## Compatibility
 
@@ -65,7 +65,7 @@ Tested with n8n 2.47.3. The node is declarative and has no runtime dependencies.
 - **Check a whole column:** collect the IBANs into one list (for example with an Aggregate node), choose IBAN > Validate Bulk, and pass the list as an expression. The field also accepts IBANs separated by commas, semicolons or new lines.
 - **Read IBANs out of an email:** choose IBAN > Extract From Text and map the message body.
 
-When the API refuses a call, the node fails with the API's own message and error code: `401` for a missing or wrong key, `403` for an operation outside the key's plan, `404` for an unknown country or BIC, and `429` when the monthly quota is used up. With **Split Results Into Items** on, a text with no IBAN in it returns no items.
+When the API refuses a call, the node fails with the API's own message and error code: `400` for a missing or oversized input, `401` for a missing or wrong key, `403` for an operation outside the key's plan, `404` for an unknown country or BIC, and `429` when the monthly quota is used up, when a call costs more requests than are left, or when Get Format passes 100 requests an hour per IP, with or without a key. With **Split Results Into Items** on, a text with no IBAN in it returns no items.
 
 No IBAN is logged or stored by the API; validation runs in memory. See the [security page](https://ibanchecker.cash/security).
 
