@@ -10,7 +10,7 @@ export class IbanChecker implements INodeType {
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
-		description: 'Validate IBANs and look up BIC/SWIFT codes with the ibanchecker.cash API',
+		description: 'Validate IBANs, look up BIC/SWIFT codes and create payment QR codes with the ibanchecker.cash API',
 		defaults: {
 			name: 'IBAN Checker',
 		},
